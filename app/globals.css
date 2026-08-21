@@ -1,5 +1,187 @@
 @import "tailwindcss";
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.header,
+.input-footer,
+.task-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header h1,
+.header p,
+.intro h2,
+.intro p,
+.result-card h2,
+.task h3,
+.task p {
+  margin: 0;
+}
+
+.header h1 {
+  font-size: 18px;
+}
+
+.header p,
+.input-footer,
+.empty,
+.task p {
+  color: #7b8496;
+  font-size: 14px;
+}
+
+.badge,
+.type {
+  border-radius: 999px;
+  background: #e8edff;
+  color: #4c61c5;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.intro {
+  margin: 80px 0 24px;
+}
+
+.eyebrow {
+  color: #5267d8;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.intro h2 {
+  margin-top: 12px;
+  font-size: 42px;
+}
+
+.intro p:last-child {
+  margin-top: 12px;
+  color: #7b8496;
+}
+
+.input-card,
+.result-card {
+  border: 1px solid #e1e5ed;
+  border-radius: 20px;
+  background: white;
+  padding: 20px;
+}
+
+.input-card textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  background: #f7f8fb;
+  border-radius: 12px;
+  padding: 16px;
+  font: inherit;
+}
+
+.input-footer {
+  margin-top: 14px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: #172033;
+  color: white;
+  cursor: pointer;
+  padding: 10px 18px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.result-card {
+  margin-top: 24px;
+}
+
+.empty {
+  margin-top: 24px;
+}
+
+.error {
+  margin: 16px 0;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.task-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.task {
+  display: flex;
+  gap: 12px;
+  border-radius: 12px;
+  background: #f7f8fb;
+  padding: 16px;
+}
+
+.number {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border-radius: 8px;
+  background: white;
+  color: #657087;
+  font-size: 12px;
+}
+
+.task-title {
+  justify-content: flex-start;
+}
+
+.task h3 {
+  font-size: 15px;
+}
+
+.task p {
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 0;
+  }
+
+  .intro {
+    margin-top: 56px;
+  }
+
+  .intro h2 {
+    font-size: 34px;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
