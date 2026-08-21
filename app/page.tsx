@@ -10,11 +10,13 @@ type Task = {
 
 type AnalyzeResult = {
   tasks: Task[];
+  questions: string[];
+  risks: string[];
 };
 
 export default function Home() {
   const [requirement, setRequirement] = useState("");
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [AnalyzeResult, setAnalyzeResult] = useState<AnalyzeResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -42,14 +44,14 @@ export default function Home() {
       }
 
       const result: AnalyzeResult = data;
-      setTasks(result.tasks);
+      setAnalyzeResult(result);
     } catch (requestError) {
       setError(
         requestError instanceof Error
           ? requestError.message
           : "请求失败，请稍后重试。",
       );
-      setTasks([]);
+      setAnalyzeResult(null);
     } finally {
       setLoading(false);
     }
@@ -90,11 +92,11 @@ export default function Home() {
       <section className="result-card">
         <h2>开发任务</h2>
 
-        {tasks.length === 0 ? (
+        {AnalyzeResult?.tasks.length === 0 ? (
           <p className="empty">提交需求后，任务会显示在这里。</p>
         ) : (
           <div className="task-list">
-            {tasks.map((task, index) => (
+            {AnalyzeResult?.tasks.map((task, index) => (
               <article className="task" key={task.title}>
                 <span className="number">{index + 1}</span>
                 <div>
@@ -108,6 +110,48 @@ export default function Home() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="result-insights">
+        <article className="result-unknown">
+          <div className="insight-heading">
+            <span className="insight-icon question-icon">?</span>
+            <div>
+              <h2>待确认问题</h2>
+              <p>这些问题会影响最终方案</p>
+            </div>
+          </div>
+
+          {AnalyzeResult?.questions.length ? (
+            <ul className="insight-list">
+              {AnalyzeResult.questions.map((question) => (
+                <li key={question}>{question}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="insight-empty">暂时没有需要确认的问题</p>
+          )}
+        </article>
+
+        <article className="result-risk">
+          <div className="insight-heading">
+            <span className="insight-icon risk-icon">!</span>
+            <div>
+              <h2>风险提醒</h2>
+              <p>提前留意可能的问题</p>
+            </div>
+          </div>
+
+          {AnalyzeResult?.risks.length ? (
+            <ul className="insight-list">
+              {AnalyzeResult.risks.map((risk) => (
+                <li key={risk}>{risk}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="insight-empty">暂时没有识别到明显风险</p>
+          )}
+        </article>
       </section>
     </main>
   );

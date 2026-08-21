@@ -168,6 +168,106 @@ button:disabled {
   line-height: 1.6;
 }
 
+.result-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.result-unknown,
+.result-risk {
+  min-height: 190px;
+  border: 1px solid;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.result-unknown {
+  border-color: #dbe4ff;
+  background: #f5f7ff;
+}
+
+.result-risk {
+  border-color: #f4dfbd;
+  background: #fffaf1;
+}
+
+.insight-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.insight-heading h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.insight-heading p {
+  margin: 5px 0 0;
+  color: #7b8496;
+  font-size: 12px;
+}
+
+.insight-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.question-icon {
+  background: #e4ebff;
+  color: #5267d8;
+}
+
+.risk-icon {
+  background: #ffebc7;
+  color: #bd7416;
+}
+
+.insight-list {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insight-list li {
+  position: relative;
+  padding-left: 16px;
+  color: #596579;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.insight-list li::before {
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.result-risk .insight-list li {
+  color: #80633e;
+}
+
+.insight-empty {
+  margin: 24px 0 0;
+  color: #8c96a8;
+  font-size: 13px;
+}
+
 @media (max-width: 600px) {
   .page {
     padding: 24px 0;
@@ -179,6 +279,10 @@ button:disabled {
 
   .intro h2 {
     font-size: 34px;
+  }
+
+  .result-insights {
+    grid-template-columns: 1fr;
   }
 }
 
